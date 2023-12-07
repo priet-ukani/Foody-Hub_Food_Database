@@ -80,9 +80,9 @@ python main.py
 
 
 ## Authors 
+- [Priet Ukani](https://github.com/priet-ukani)
 - [Kritin Madireddy](https://github.com/How2Kritin)
 - [Varun Edachalli](https://github.com/Varun0157)
 - [Ashutosh Rudrabhatla](https://github.com/ashurudra09)
 - [Samyak Mishra](https://github.com/someyuck)
-- [Priet Ukani](https://github.com/priet-ukani)
 
