@@ -1,0 +1,22 @@
+Arguments to get more than one query result
+
+11. VITAMIN C | PROTEIN (has partial)
+12. 1990
+13. INDIA
+13. Kharif
+14. 1937
+15. PAN | BOWL/VESSEL
+
+
+3.3.2.1: (INDIA, BANANA)
+3.3.2.2: 
+Enter the Famous Restaurant X: HALDIRAMS
+Enter the street of restaurant HALDIRAMS: CONNAUGHT PLACE
+Enter the city of the restaurant HALDIRAMS: NEW DELHI
+Enter the state of the restaurant HALDIRAMSDELHI
+Enter the country of the restaurant HALDIRAMS: INDIA
+Enter the cuisine, Y: NORTH INDIAN
+
+3.3.2.3:
+
+
