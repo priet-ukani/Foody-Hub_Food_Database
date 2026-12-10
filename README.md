@@ -1,88 +1,130 @@
-# Foody-Hub Food Database
+# Foody-Hub — Food Knowledge Database
 
-## Introduction 
-Welcome to our mini-world revolving around food and types of food. In this project
-we dive into exploring the relationships, attributes, and connections that define the
-food industry. This mini world is a culinary database, organized to enable information
-retrieval and analysis. It includes entities like Ingredients, Countries, Famous Restau-
-rants, Food Items, Brands, Organizations, Famous Chefs, Techniques, and Cuisines,
-each offering a unique method to go through the food world.
+Foody-Hub is a relational database project that models food, ingredients, cuisines, restaurants, chefs, brands, countries, organizations and preparation techniques. It includes a MariaDB/MySQL schema and sample data, plus an interactive Python terminal client for retrieval, analysis and modification queries.
 
-## Users of the Database
-- **Foodie people:** People looking for new things to eat everyday may find the database very handy.
-- **Food Allergic people:** People with food allergies can check the ingredients list from the database.
-- **Chefs and Cooks:** Professional and home cooks could use the database to search for ingredient information.
-- **Nutritionists and Dieticians:** These professionals may use the database toprovide dietary recommendations, track nutrient intake, and assess the nutritional value of different food items.
-- **Bloggers:** They can use the database to gather more information about the
-item they are reviewing.
-- **Scientists and Researchers:** Scientists and Researchers may use the database to gather data for food-related studies, in topics related to nutrition and culinary trends.
+## Project highlights
 
-## Applications/Purpose of the Database
-- **Food Allergen information:** Individuals with food allergies or sensitivities can access the database to check ingredient lists and allergen information to make safe food choices.
-- **Third party apps:** Food delivery and restaurant apps can use the database to create their menus and include more new items. They can also use the database to let the users filter food by restaurant, cuisine, ingredients, etc.
-- **Personalised Health and Dietary Plans:** Healthcare providers can use the database for information to create personalized health and diet plans for individuals, considering their specific nutritional needs and goals, since our database contains info on the major nutrients found in each food item.
+- A relational schema with entity and relationship tables, primary keys and foreign-key constraints.
+- Seed data for ingredients, nutrients, countries, cuisines, restaurants, chefs, brands and food items.
+- A Python CLI that guides users through 30 query operations.
+- Retrieval queries: aggregate, search, selection and projection.
+- Analysis queries for nutrients, vegetarian food items and restaurant offerings.
+- Modification queries for inserting, updating and deleting entities and relationships.
+- An ER diagram and project documentation.
 
-## Database Snapshot
-![Database Snapshot](/Relational.png)
+## Architecture
 
-## How to start?
-To start using our database run our program by following the given steps after cloning the repository:
-```bash
+~~~text
+.
+├── food_database.sql          # MariaDB/MySQL schema and sample data
+├── Relational.png              # Relational model diagram
+├── Database_Introduction.pdf
+├── ER_Diagram.pdf
+├── Relational_Model_Doc.pdf
+├── queries.txt
+├── requirements.txt
+└── source_code/
+    ├── main.py                 # Interactive terminal application
+    ├── commands.py             # Query dispatch
+    ├── commands1.py            # Retrieval and analysis query templates
+    ├── commands2.py            # Modification query templates
+    └── utils.py                # MySQL connection helper
+~~~
+
+## Requirements
+
+- Python 3.10+
+- MySQL 8+ or a compatible MariaDB release
+- A local database account with permission to create and modify the project database
+
+Install the Python dependencies:
+
+~~~bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+~~~
+
+On Windows PowerShell, activate the environment with:
+
+~~~powershell
+.venv\Scripts\Activate.ps1
+~~~
+
+## Set up the database
+
+Start your local MySQL/MariaDB server, create a database, and import the schema and sample data:
+
+~~~sql
+CREATE DATABASE food;
+~~~
+
+Then import the dump from the repository root:
+
+~~~bash
+mysql -u YOUR_DB_USER -p food < food_database.sql
+~~~
+
+The SQL dump includes `DROP TABLE` statements before recreating the project tables. Import it into a dedicated database; do not point it at an existing database containing data you need to keep.
+
+## Run the CLI
+
+~~~bash
 cd source_code
 python main.py
-```
+~~~
 
-## Functionalities Implemented:
-### A) RETRIEVAL QUERIES:
-#### 1. Aggregate Queries:
-1) **List** the `Names` and `Time_taken_minutes` of the `Techniques` used to prepare the `Food_item` _X_, which take the **shortest** and **longest** times.
-2) **List** the **number** of `Food_items` produced by `Brand` _X_.
-3) **List** the **average** `Time_taken` to produce any `Food_item` served by the `Famous_Restaurant` _X_.
-#### 2. Search Queries:
-1) **List** the `Names` of all `Ingredients` which have _X_ as **major** `Nutrients`.
-2) **List** the `Cuisines` served by those `Famous_Restaurants` whose `Head_Chef’s First_Name` contains the **substring** _'X'_.
-3) **List** the `Names` of the `Food_Items` in whose `Preparation` the `Equipments_Used` in the `Techniques` used have the **substring** _'X'_ in them and whose `Cuisines` contain the **substring** _Y_ in their `Names`.
-#### 3. Selection Queries:
-1) **List** the **details** of all `Ingredients` that provide the Major `Nutrient` _X_.
-2) **List** the **details** of all `Famous_Restaurants` which were **established** in the **decade** _X_ (`Years` _X_ to _X+9_).
-3) **List** the **details** of all `Famous_Chefs` **born** in the `Country` _X_.
-#### 4. Projection Queries:
-1) **List** the `Names` of all `Ingredients` that can grow in the `Cropping_Season` _X_.
-2) **List** the `Names` and `Michelin_Stars` of all `Famous_Restaurants` started in the `Year` _N_.
-3) **List** the `Names` of all `Techniques` that use the `Equipment` _X_.
-### B) ANALYSIS QUERIES:
-1) **List** the Major `Nutrients` provided by the `Ingredients` of `Food_Item` _X_.
-2) **List** the Major `Nutrients` of all `Food_Items` which are `Veg`.
-3) **List** the `Names` of the `Food_Items` along with their respective `Famous_Restaurants` served by `Famous_Restaurants` with at least _N_ `Michelin_Stars`.
-### C) MODIFICATION QUERIES:
-#### 1. Deletion Queries:
-1) **Entities:**
-    1) **Delete** a `Country` _X_ if it **no longer exists**.
-    2) **Delete** a `Brand` _X_ if it **no longer Manufactures** any `Food Items`.
-    3) **Delete** a `Famous_Chef` _X_ if they **die**.
-2) **Relationships:**
-    1) **Delete** a `Production` relationship if a `Country` _X_ **no longer produces** some `Ingredient` _Y_.
-    2) **Delete** a `Serves` relationship if a `Famous_Restaurant` _X_ **no longer serves** some `Cuisine` _Y_.
-    3) **Delete** a `Manufactures` relationship if a `Brand` _X_ **stops producing** a `Food_Item` _Y_. 
-#### 2. Updation Queries:
-1) **Update** the `Climate` of a `Country` _X_ that may have changed (due to say climate change).
-2) **Update** the `Michelin_Stars` of a `Famous_Restaurant` _X_ if their count changes. 
-3) **Update** the `Owner` of a `Famous_Restaurant` _X_ if they change.
-#### 3. Insertion Queries:
-1) **Entities:**
-    1) **Insert** a new `Country` _X_ with all its values (All that are applicable).
-    2) **Insert** a new `Ingredient` _X_ with all its values (All that are applicable).
-    3) **Insert** a new `Organisation` _X_ with all its values (All that are applicable).
-2) **Relationships:**
-    1) **Insert** a `Processed using` relationship, which relates two **existing** `Ingredients` and an **existing** `Technique`.
-    2) **Insert** a `Specializes` relationship if an **existing** `Famous_Chef` adds a new `Cuisine` to their skills.
-    3) **Insert** a Manufactures relationship if a Brand starts producing some `Food_Item`.
+The application asks for the database name, MySQL username and password. Use the database name created above (for example, `food`). The menu lets you choose retrieval, analysis or modification operations, enter query parameters, and inspect tabular results.
 
+## Query catalogue
 
-## Authors 
+### Retrieval
+
+- Aggregate: preparation-time extremes, brand product counts and restaurant preparation-time averages.
+- Search: ingredients by major nutrient, restaurant cuisines by chef name, and food items by equipment/cuisine text.
+- Selection: ingredient, restaurant and chef records filtered by nutrient, founding decade or country.
+- Projection: ingredients by growing season, restaurants by founding year, and techniques by equipment.
+
+### Analysis
+
+- Major nutrients in a selected food item.
+- Major nutrients across vegetarian food items.
+- Food items and restaurants filtered by Michelin-star threshold.
+
+### Modification
+
+- Insert entities and relationships.
+- Update country climate, restaurant Michelin-star count and restaurant ownership.
+- Delete countries, brands, chefs and selected relationships.
+
+The CLI's exact prompts and query semantics are defined in `source_code/commands.py`, `commands1.py` and `commands2.py`.
+
+## Database model
+
+![Relational model](Relational.png)
+
+The repository also includes the ER diagram and a detailed relational-model document. These documents describe the schema and the assumptions behind the data model.
+
+## Development checks
+
+The repository's CI workflow performs a Python syntax/bytecode compilation check without requiring a running database:
+
+~~~bash
+python -m compileall -q source_code
+~~~
+
+Database integration tests should be run against a disposable MySQL/MariaDB instance after importing `food_database.sql`.
+
+## Security and limitations
+
+This is a coursework database application intended for a trusted local environment. It is not a public-facing food safety or nutrition service, and its sample data should not be relied upon for medical or allergen decisions.
+
+The legacy query layer constructs SQL strings from CLI input. Do not expose this program to untrusted users or connect it to a production database until query construction is converted to parameterized statements and authorization/validation is added. The CLI also assumes a local MySQL-compatible server on port 3306.
+
+## Contributors
+
 - [Priet Ukani](https://github.com/priet-ukani)
 - [Kritin Madireddy](https://github.com/How2Kritin)
 - [Varun Edachalli](https://github.com/Varun0157)
 - [Ashutosh Rudrabhatla](https://github.com/ashurudra09)
 - [Samyak Mishra](https://github.com/someyuck)
-
