@@ -1,88 +1,130 @@
-# Foody-Hub Food Database
+# Foody-Hub — Food Knowledge Database
 
-## Introduction 
-Welcome to our mini-world revolving around food and types of food. In this project
-we dive into exploring the relationships, attributes, and connections that define the
-food industry. This mini world is a culinary database, organized to enable information
-retrieval and analysis. It includes entities like Ingredients, Countries, Famous Restau-
-rants, Food Items, Brands, Organizations, Famous Chefs, Techniques, and Cuisines,
-each offering a unique method to go through the food world.
+A relational database project modeling food, ingredients, cuisines, countries, restaurants, chefs, brands, preparation techniques, and nutritional information. It includes a MySQL/MariaDB schema with sample records and a Python command-line interface for retrieval, analysis, and modification queries.
 
-## Users of the Database
-- **Foodie people:** People looking for new things to eat everyday may find the database very handy.
-- **Food Allergic people:** People with food allergies can check the ingredients list from the database.
-- **Chefs and Cooks:** Professional and home cooks could use the database to search for ingredient information.
-- **Nutritionists and Dieticians:** These professionals may use the database toprovide dietary recommendations, track nutrient intake, and assess the nutritional value of different food items.
-- **Bloggers:** They can use the database to gather more information about the
-item they are reviewing.
-- **Scientists and Researchers:** Scientists and Researchers may use the database to gather data for food-related studies, in topics related to nutrition and culinary trends.
+<p align="center">
+  <img src="https://img.shields.io/badge/Database-MySQL%20%2F%20MariaDB-4479A1?logo=mysql&logoColor=white" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Driver-PyMySQL-2C6B4F" alt="PyMySQL"/>
+  <img src="https://img.shields.io/badge/Tests-pytest-0A9EDC?logo=pytest" alt="pytest"/>
+</p>
 
-## Applications/Purpose of the Database
-- **Food Allergen information:** Individuals with food allergies or sensitivities can access the database to check ingredient lists and allergen information to make safe food choices.
-- **Third party apps:** Food delivery and restaurant apps can use the database to create their menus and include more new items. They can also use the database to let the users filter food by restaurant, cuisine, ingredients, etc.
-- **Personalised Health and Dietary Plans:** Healthcare providers can use the database for information to create personalized health and diet plans for individuals, considering their specific nutritional needs and goals, since our database contains info on the major nutrients found in each food item.
+## Data model
 
-## Database Snapshot
-![Database Snapshot](/Relational.png)
+The database captures a small food-industry knowledge graph in relational form:
 
-## How to start?
-To start using our database run our program by following the given steps after cloning the repository:
-```bash
+- Ingredients, major nutrients, cropping seasons, soil requirements and countries of origin.
+- Food items, ingredients used, cuisines and preparation methods.
+- Restaurants, branches, locations, owners, head chefs and Michelin-star ratings.
+- Brands, manufactured food items and organizations.
+- Techniques, equipment, preparation time and ingredient transformations.
+
+The schema and sample data are in [food_database.sql](food_database.sql). The entity-relationship and relational-model reports are retained as project artifacts.
+
+## Features
+
+- Retrieval queries: selection, projection, aggregation and substring search.
+- Analysis queries: ingredient/nutrient relationships, vegetarian food analysis and restaurant/menu analysis.
+- Modification queries: insert, update and delete entities and relationships.
+- Python menu-driven CLI with colorized prompts.
+- MySQL/MariaDB backend with multi-statement support for the original modification workflows.
+
+## Repository layout
+
+~~~text
+.
+├── food_database.sql          # Schema and sample records
+├── source_code/
+│   ├── main.py                # Interactive CLI
+│   ├── commands.py            # Query routing
+│   ├── commands1.py           # Retrieval and analysis query templates
+│   ├── commands2.py           # Insert/update/delete query templates
+│   └── utils.py               # Database connection and query execution
+├── tests/
+│   └── test_utils.py          # Connection cleanup and rollback tests
+├── requirements.txt
+├── requirements-dev.txt
+├── ER_Diagram.pdf
+└── README.md
+~~~
+
+## Requirements
+
+- Python 3.10+
+- MySQL 8+ or MariaDB 10.5+
+- A database user with permission to create and modify the project database.
+
+Install Python dependencies:
+
+~~~bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+~~~
+
+## Database setup
+
+Create the database, then load the schema and sample data:
+
+~~~bash
+mysql -u root -p -e "CREATE DATABASE food CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p food < food_database.sql
+~~~
+
+If the dump was exported for a different database name, inspect its foreign-key and collation requirements before loading it.
+
+## Configure and run
+
+You can set connection details through environment variables:
+
+~~~bash
+export FOODY_DB_HOST=localhost
+export FOODY_DB_PORT=3306
+export FOODY_DB_NAME=food
+export FOODY_DB_USER=root
+export FOODY_DB_PASSWORD='your-local-password'
+~~~
+
+Then start the CLI:
+
+~~~bash
 cd source_code
 python main.py
-```
+~~~
 
-## Functionalities Implemented:
-### A) RETRIEVAL QUERIES:
-#### 1. Aggregate Queries:
-1) **List** the `Names` and `Time_taken_minutes` of the `Techniques` used to prepare the `Food_item` _X_, which take the **shortest** and **longest** times.
-2) **List** the **number** of `Food_items` produced by `Brand` _X_.
-3) **List** the **average** `Time_taken` to produce any `Food_item` served by the `Famous_Restaurant` _X_.
-#### 2. Search Queries:
-1) **List** the `Names` of all `Ingredients` which have _X_ as **major** `Nutrients`.
-2) **List** the `Cuisines` served by those `Famous_Restaurants` whose `Head_Chef’s First_Name` contains the **substring** _'X'_.
-3) **List** the `Names` of the `Food_Items` in whose `Preparation` the `Equipments_Used` in the `Techniques` used have the **substring** _'X'_ in them and whose `Cuisines` contain the **substring** _Y_ in their `Names`.
-#### 3. Selection Queries:
-1) **List** the **details** of all `Ingredients` that provide the Major `Nutrient` _X_.
-2) **List** the **details** of all `Famous_Restaurants` which were **established** in the **decade** _X_ (`Years` _X_ to _X+9_).
-3) **List** the **details** of all `Famous_Chefs` **born** in the `Country` _X_.
-#### 4. Projection Queries:
-1) **List** the `Names` of all `Ingredients` that can grow in the `Cropping_Season` _X_.
-2) **List** the `Names` and `Michelin_Stars` of all `Famous_Restaurants` started in the `Year` _N_.
-3) **List** the `Names` of all `Techniques` that use the `Equipment` _X_.
-### B) ANALYSIS QUERIES:
-1) **List** the Major `Nutrients` provided by the `Ingredients` of `Food_Item` _X_.
-2) **List** the Major `Nutrients` of all `Food_Items` which are `Veg`.
-3) **List** the `Names` of the `Food_Items` along with their respective `Famous_Restaurants` served by `Famous_Restaurants` with at least _N_ `Michelin_Stars`.
-### C) MODIFICATION QUERIES:
-#### 1. Deletion Queries:
-1) **Entities:**
-    1) **Delete** a `Country` _X_ if it **no longer exists**.
-    2) **Delete** a `Brand` _X_ if it **no longer Manufactures** any `Food Items`.
-    3) **Delete** a `Famous_Chef` _X_ if they **die**.
-2) **Relationships:**
-    1) **Delete** a `Production` relationship if a `Country` _X_ **no longer produces** some `Ingredient` _Y_.
-    2) **Delete** a `Serves` relationship if a `Famous_Restaurant` _X_ **no longer serves** some `Cuisine` _Y_.
-    3) **Delete** a `Manufactures` relationship if a `Brand` _X_ **stops producing** a `Food_Item` _Y_. 
-#### 2. Updation Queries:
-1) **Update** the `Climate` of a `Country` _X_ that may have changed (due to say climate change).
-2) **Update** the `Michelin_Stars` of a `Famous_Restaurant` _X_ if their count changes. 
-3) **Update** the `Owner` of a `Famous_Restaurant` _X_ if they change.
-#### 3. Insertion Queries:
-1) **Entities:**
-    1) **Insert** a new `Country` _X_ with all its values (All that are applicable).
-    2) **Insert** a new `Ingredient` _X_ with all its values (All that are applicable).
-    3) **Insert** a new `Organisation` _X_ with all its values (All that are applicable).
-2) **Relationships:**
-    1) **Insert** a `Processed using` relationship, which relates two **existing** `Ingredients` and an **existing** `Technique`.
-    2) **Insert** a `Specializes` relationship if an **existing** `Famous_Chef` adds a new `Cuisine` to their skills.
-    3) **Insert** a Manufactures relationship if a Brand starts producing some `Food_Item`.
+If environment variables are not set, the CLI prompts for database name, username and password. Password input is hidden.
 
+## Query execution and safety
 
-## Authors 
+The database utility now closes cursors and connections on both success and failure, rolls back failed operations, and supports parameter binding through PyMySQL's %s placeholders.
+
+**Important remaining security work:** several legacy query templates in commands.py, commands1.py and commands2.py still interpolate user input into SQL strings. Do not expose this CLI to untrusted users or connect it to a public-facing service until every template has been converted to parameterized SQL and modification commands have explicit transaction boundaries.
+
+## Tests
+
+The lightweight tests mock the database connection and verify successful result retrieval, commit behavior, rollback behavior and resource cleanup:
+
+~~~bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+~~~
+
+GitHub Actions runs these tests without requiring a live database.
+
+## Roadmap
+
+- [ ] Convert all query templates to parameterized SQL.
+- [ ] Add schema migration/versioning rather than relying only on a full SQL dump.
+- [ ] Add integration tests against a disposable MySQL/MariaDB service.
+- [ ] Add transaction boundaries and validation for multi-table modification operations.
+- [ ] Add structured logging and clear database error categories.
+- [ ] Add pagination and export options for large query results.
+- [ ] Add a browser-based interface only after the database layer is secured.
+
+## Authors
+
 - [Priet Ukani](https://github.com/priet-ukani)
-- [Kritin Madireddy](https://github.com/How2Kritin)
-- [Varun Edachalli](https://github.com/Varun0157)
-- [Ashutosh Rudrabhatla](https://github.com/ashurudra09)
-- [Samyak Mishra](https://github.com/someyuck)
-
+- Kritin Madireddy
+- Varun Edachalli
+- Ashutosh Rudrabhatla
+- Samyak Mishra
